@@ -20,7 +20,7 @@
             position: absolute;
             inset: 0;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 0;
             z-index: 0;
         }
@@ -45,9 +45,9 @@
             );
         }
         @media (max-width: 600px) {
-            .retreat-collage { grid-template-columns: repeat(3, 1fr); }
-            .retreat-collage img:nth-child(4),
-            .retreat-collage img:nth-child(5) { display: none; }
+            .retreat-collage { grid-template-columns: repeat(2, 1fr); }
+            .retreat-collage img:nth-child(3),
+            .retreat-collage img:nth-child(4) { display: none; }
         }
         .retreat-hero-content {
             position: relative;
@@ -455,6 +455,12 @@
 
     <!-- HERO -->
     <section class="retreat-hero">
+        <div class="retreat-collage" aria-hidden="true">
+            <img src="Retreat1.JPG" alt="" style="object-position: center 30%;">
+            <img src="Retreat3.JPG" alt="" style="object-position: center 40%;">
+            <img src="Retreat5.JPG" alt="" style="object-position: center 50%;">
+            <img src="Retreat6.JPG" alt="" style="object-position: center 60%;">
+        </div>
         <div class="r-blob r-blob-1"></div>
         <div class="r-blob r-blob-2"></div>
         <div class="r-blob r-blob-3"></div>
