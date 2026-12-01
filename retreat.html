@@ -357,7 +357,36 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(1.6rem, 3vw, 2.4rem);
             color: #0A1F44;
-            margin-bottom: 28px;
+            margin-bottom: 48px;
+        }
+        .partner-photos {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+        .partner-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .partner-photo img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            border: 4px solid #E8E8D8;
+            box-shadow: 0 8px 32px rgba(10,31,68,0.12);
+        }
+        .partner-photo span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: #0A1F44;
+            font-weight: 600;
         }
         .retreat-partner p {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -556,6 +585,16 @@
     <section class="retreat-partner">
         <div class="retreat-partner-inner">
             <h2>Mit wem du reist</h2>
+            <div class="partner-photos">
+                <div class="partner-photo">
+                    <img src="Isi%20Retreat.JPG" alt="Isabelle Havers">
+                    <span>Isabelle Havers</span>
+                </div>
+                <div class="partner-photo">
+                    <img src="Nina%20Retreat.png" alt="Nina – Natural Connection Retreats" style="object-position: center 10%;">
+                    <span>Nina</span>
+                </div>
+            </div>
             <p>Das Soul &amp; Sea Winter Weekend ist ein gemeinsames Projekt von Isabelle Havers und <a href="https://naturalconnection.de" target="_blank" rel="noopener noreferrer">Natural Connection Retreats</a> (Nina). Wir beide glauben daran, dass echte Auszeit mehr braucht als schöne Kulisse – es braucht Menschen, die den Raum halten. Genau das tun wir.</p>
             <p>Isabelle bringt Meditation, Leichtigkeit und das Gefühl, gesehen zu werden. Nina bringt Yoga, Natur und die Kraft der Verbindung. Zusammen schaffen wir drei Tage, die wirklich nachwirken.</p>
         </div>
