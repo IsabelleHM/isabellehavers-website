@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul & Sea Winter Weekend Zeeland | Isabelle Havers</title>
+    <meta name="description" content="Soul & Sea Winter Weekend – 19.–21. Februar 2027 in Zeeland. Ein Winter-Retreat an der Nordseeküste mit Yoga, Meditation, Sauna und echter Auszeit.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── HERO ── */
+        .retreat-hero {
+            position: relative;
+            background: #0A1F44;
+            padding: 130px 5% 100px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .retreat-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .retreat-hero .eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(253,253,243,0.6);
+            margin-bottom: 20px;
+        }
+        .retreat-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            color: #FDFDF3;
+            font-weight: 700;
+            line-height: 1.08;
+            margin-bottom: 16px;
+        }
+        .retreat-hero .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: rgba(253,253,243,0.75);
+            margin-bottom: 36px;
+        }
+        .retreat-hero .meta-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 32px;
+            margin-bottom: 48px;
+        }
+        .retreat-hero .meta-pill {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(253,253,243,0.8);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 8px 20px;
+        }
+        .btn-retreat {
+            display: inline-block;
+            padding: 20px 52px;
+            background: #B10058;
+            color: #FDFDF3;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+            letter-spacing: 0.01em;
+        }
+        .btn-retreat:hover {
+            background: #970050;
+            transform: translateY(-2px);
+        }
+        .btn-retreat-outline {
+            display: inline-block;
+            padding: 18px 44px;
+            background: transparent;
+            color: #FDFDF3;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.4);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .btn-retreat-outline:hover {
+            border-color: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+        }
+        /* Blobs */
+        .r-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+        .r-blob-1 { width: 500px; height: 500px; background: #B10058; opacity: 0.18; top: -180px; left: -150px; }
+        .r-blob-2 { width: 400px; height: 400px; background: #6A6B4A; opacity: 0.22; bottom: -120px; right: -100px; }
+        .r-blob-3 { width: 320px; height: 320px; background: #3D5E70; opacity: 0.3; top: 30%; right: 10%; }
+
+        /* ── INTRO ── */
+        .retreat-intro {
+            background: #FDFDF3;
+            padding: 90px 5%;
+        }
+        .retreat-intro-inner {
+            max-width: 740px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .retreat-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            color: #0A1F44;
+            margin-bottom: 32px;
+            line-height: 1.2;
+        }
+        .retreat-intro p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            color: #3D3D2E;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+        .retreat-intro p:last-child { margin-bottom: 0; }
+
+        /* ── DETAILS GRID ── */
+        .retreat-details {
+            background: #0A1F44;
+            padding: 90px 5%;
+        }
+        .retreat-details-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .retreat-details h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            color: #FDFDF3;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .detail-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 32px 28px;
+        }
+        .detail-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .detail-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #FDFDF3;
+            margin-bottom: 10px;
+        }
+        .detail-card p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(253,253,243,0.7);
+            line-height: 1.7;
+        }
+
+        /* ── INCLUDED ── */
+        .retreat-included {
+            background: #FDFDF3;
+            padding: 90px 5%;
+        }
+        .retreat-included-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .retreat-included h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            color: #0A1F44;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .included-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: #fff;
+            border: 1px solid #E8E8D8;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .included-list li {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            color: #3D3D2E;
+            line-height: 1.6;
+            padding: 18px 28px;
+            border-bottom: 1px solid #E8E8D8;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .included-list li:last-child { border-bottom: none; }
+        .check { color: #B10058; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+        /* ── PRICING ── */
+        .retreat-pricing {
+            background: #6A6B4A;
+            padding: 90px 5%;
+        }
+        .retreat-pricing-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .retreat-pricing h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            color: #FDFDF3;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .pricing-card {
+            background: #FDFDF3;
+            border-radius: 20px;
+            padding: 40px 36px;
+            text-align: center;
+        }
+        .pricing-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #0A1F44;
+            margin-bottom: 8px;
+        }
+        .pricing-card .price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #B10058;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .pricing-card .price-note {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            color: #6A6B4A;
+            margin-bottom: 20px;
+        }
+        .pricing-card p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #3D3D2E;
+            line-height: 1.6;
+        }
+
+        .discount-box {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 40px;
+        }
+        .discount-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: #FDFDF3;
+            margin-bottom: 12px;
+        }
+        .discount-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .discount-box ul li {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(253,253,243,0.85);
+            line-height: 1.7;
+            padding: 6px 0;
+            display: flex;
+            gap: 10px;
+        }
+        .discount-box .star { color: #FDFDF3; flex-shrink: 0; }
+
+        .pricing-cta {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .pricing-cta .small-note {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(253,253,243,0.6);
+        }
+
+        /* ── PARTNER ── */
+        .retreat-partner {
+            background: #FDFDF3;
+            padding: 80px 5%;
+        }
+        .retreat-partner-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .retreat-partner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            color: #0A1F44;
+            margin-bottom: 28px;
+        }
+        .retreat-partner p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            color: #3D3D2E;
+            line-height: 1.85;
+            margin-bottom: 20px;
+        }
+        .retreat-partner a {
+            color: #B10058;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .retreat-partner a:hover { text-decoration: underline; }
+
+        /* ── FINAL CTA ── */
+        .retreat-cta {
+            background: #0A1F44;
+            padding: 100px 5%;
+            text-align: center;
+        }
+        .retreat-cta h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            color: #FDFDF3;
+            margin-bottom: 20px;
+        }
+        .retreat-cta p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+            color: rgba(253,253,243,0.75);
+            line-height: 1.8;
+            max-width: 540px;
+            margin: 0 auto 44px;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .pricing-card { padding: 32px 24px; }
+            .discount-box { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.html" class="logo">Isabelle Havers</a>
+        <nav class="nav-menu">
+            <a href="index.html#about">Über mich</a>
+            <a href="index.html#testimonials">Erfolge</a>
+            <a href="index.html#insight-timer">Insight Timer</a>
+            <a href="shop.html">Shop</a>
+            <a href="mentoring.html">Mentoring</a>
+            <a href="oele.html">Öle</a>
+            <a href="retreat.html">Retreat</a>
+        </nav>
+        <button class="burger" aria-label="Menü" onclick="this.classList.toggle('open');document.querySelector('.nav-menu').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="retreat-hero">
+        <div class="r-blob r-blob-1"></div>
+        <div class="r-blob r-blob-2"></div>
+        <div class="r-blob r-blob-3"></div>
+        <div class="retreat-hero-content">
+            <p class="eyebrow">Winter Retreat 2027</p>
+            <h1>Soul &amp; Sea<br>Winter Weekend</h1>
+            <p class="tagline">A Pause Between Seasons</p>
+            <div class="meta-row">
+                <span class="meta-pill">19.–21. Februar 2027</span>
+                <span class="meta-pill">Zeeland, Niederlande</span>
+                <span class="meta-pill">Nordseeküste</span>
+            </div>
+            <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px;">
+                <a href="https://www.findyourretreat.de/retreats/soul-sea-winter-weekend-zeeland" target="_blank" rel="noopener noreferrer" class="btn-retreat">Jetzt Platz sichern</a>
+                <a href="#details" class="btn-retreat-outline">Mehr erfahren</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="retreat-intro" id="details">
+        <div class="retreat-intro-inner">
+            <h2>Drei Tage Auszeit.<br>Echte Stille. Wildes Meer.</h2>
+            <p>Der Winter hat seine eigene Magie – wenn man sich traut, innezuhalten. Genau das machen wir gemeinsam: drei Tage an der Nordseeküste Zeelands, weg vom Alltag, hin zu dir selbst.</p>
+            <p>Kein Programm, das dich durch den Tag hetzt. Keine Erwartungen, die du erfüllen musst. Nur Raum – für Bewegung, Stille, Gespräche und das Rauschen des Meeres.</p>
+            <p>Du wirst dich bewegen, zur Ruhe kommen, dich wärmen und verwöhnen lassen. Und du wirst mit Menschen zusammen sein, die dasselbe suchen wie du: eine echte Pause.</p>
+        </div>
+    </section>
+
+    <!-- DETAILS GRID -->
+    <section class="retreat-details">
+        <div class="retreat-details-inner">
+            <h2>Was dich erwartet</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <span class="icon">🌊</span>
+                    <h3>Ort & Atmosphäre</h3>
+                    <p>Zeeland an der niederländischen Nordseeküste – flaches Land, weite Strände, Winterluft, die wirklich klarmacht.</p>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🧘</span>
+                    <h3>Yoga & Meditation</h3>
+                    <p>Morgenliche Praxis, die dich sanft in den Tag bringt. Abendliche Stille, die dich zur Ruhe bringt. Passend zur Jahreszeit und zu dir.</p>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">✨</span>
+                    <h3>Selfcare & Wellness</h3>
+                    <p>Sauna, Wellness-Treatments und echte Erholung. Dein Körper darf sich erholen, dein Kopf darf abschalten.</p>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🏃</span>
+                    <h3>Bewegung & Natur</h3>
+                    <p>Spaziergänge am Meer, frische Luft, Bewegung im Freien – einfach, klar, erdend.</p>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🍽️</span>
+                    <h3>Vollpension</h3>
+                    <p>Zwei Übernachtungen inklusive Vollpension – du musst an nichts denken außer daran, anzukommen.</p>
+                </div>
+                <div class="detail-card">
+                    <span class="icon">🤝</span>
+                    <h3>Echte Verbindung</h3>
+                    <p>Kleine Gruppe, echter Austausch. Menschen, die verstehen, warum du hier bist.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INCLUDED -->
+    <section class="retreat-included">
+        <div class="retreat-included-inner">
+            <h2>Das ist dabei</h2>
+            <ul class="included-list">
+                <li><span class="check">✓</span> 2 Nächte Unterkunft im Doppel- oder Einzelzimmer</li>
+                <li><span class="check">✓</span> Vollpension – alle Mahlzeiten inklusive</li>
+                <li><span class="check">✓</span> Tägliche Yoga- und Meditationspraxis</li>
+                <li><span class="check">✓</span> Bewegungseinheiten & geführte Naturerlebnisse</li>
+                <li><span class="check">✓</span> Selfcare-Programm mit Sauna & Wellness-Treatments</li>
+                <li><span class="check">✓</span> Raum für echte Verbindung & Gespräche</li>
+                <li><span class="check">✓</span> Begleitung durch Isabelle Havers & Nina von Natural Connection Retreats</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="retreat-pricing">
+        <div class="retreat-pricing-inner">
+            <h2>Dein Investment</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Doppelzimmer</h3>
+                    <div class="price">777 €</div>
+                    <div class="price-note">pro Person</div>
+                    <p>Teile dir ein gemütliches Zimmer mit einer anderen Teilnehmerin.</p>
+                </div>
+                <div class="pricing-card">
+                    <h3>Einzelzimmer</h3>
+                    <div class="price">888 €</div>
+                    <div class="price-note">pro Person</div>
+                    <p>Dein eigener Rückzugsort – ganz für dich allein.</p>
+                </div>
+            </div>
+
+            <div class="discount-box">
+                <h3>Aktuelle Aktionen</h3>
+                <ul>
+                    <li><span class="star">★</span> <strong>Early Bird bis 18. Dezember 2026:</strong> – 40 € auf deinen Preis</li>
+                    <li><span class="star">★</span> <strong>Friends Special:</strong> Ihr kommt zu zweit ins Doppelzimmer? Jede spart 25 €</li>
+                </ul>
+            </div>
+
+            <div class="pricing-cta">
+                <a href="https://www.findyourretreat.de/retreats/soul-sea-winter-weekend-zeeland" target="_blank" rel="noopener noreferrer" class="btn-retreat">Platz jetzt buchen</a>
+                <p class="small-note">Oder schreib mir einfach – ich beantworte all deine Fragen und schicke dir gerne den Flyer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER -->
+    <section class="retreat-partner">
+        <div class="retreat-partner-inner">
+            <h2>Mit wem du reist</h2>
+            <p>Das Soul &amp; Sea Winter Weekend ist ein gemeinsames Projekt von Isabelle Havers und <a href="https://naturalconnection.de" target="_blank" rel="noopener noreferrer">Natural Connection Retreats</a> (Nina). Wir beide glauben daran, dass echte Auszeit mehr braucht als schöne Kulisse – es braucht Menschen, die den Raum halten. Genau das tun wir.</p>
+            <p>Isabelle bringt Meditation, Leichtigkeit und das Gefühl, gesehen zu werden. Nina bringt Yoga, Natur und die Kraft der Verbindung. Zusammen schaffen wir drei Tage, die wirklich nachwirken.</p>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="retreat-cta">
+        <h2>Dein Platz wartet.</h2>
+        <p>Noch Fragen? Oder einfach Lust, mehr zu erfahren? Schreib mir gerne – ich schicke dir den Flyer und alle Infos direkt ins Postfach.</p>
+        <div class="cta-buttons">
+            <a href="https://www.findyourretreat.de/retreats/soul-sea-winter-weekend-zeeland" target="_blank" rel="noopener noreferrer" class="btn-retreat">Jetzt buchen</a>
+            <a href="mailto:info@isabellehavers.com?subject=Soul%20%26%20Sea%20Winter%20Weekend%20-%20Anfrage" class="btn-retreat-outline">Ich hab noch Fragen</a>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Isabelle Havers</h4>
+                <p>Retreat – Dein Space für echte Auszeit</p>
+            </div>
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul role="list">
+                    <li><a href="index.html#about">Über Mich</a></li>
+                    <li><a href="mentoring.html">Mentoring</a></li>
+                    <li><a href="retreat.html">Retreat</a></li>
+                    <li><a href="shop.html">Meditationen & Kurse</a></li>
+                    <li><a href="https://copecart.com/invite?cp=IHave2021&vendor_id=45570&product_ids%5B%5D=386627&product_ids%5B%5D=386626&product_ids%5B%5D=386624&product_ids%5B%5D=386006&product_ids%5B%5D=386004&product_ids%5B%5D=386002&product_ids%5B%5D=385978&product_ids%5B%5D=384584&product_ids%5B%5D=383905&language=de" target="_blank" rel="noopener noreferrer">Affiliateprogramm</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul role="list">
+                    <li><a href="/impressum.html">Impressum</a></li>
+                    <li><a href="/datenschutz.html">Datenschutz</a></li>
+                    <li><a href="/widerruf.html">Widerruf</a></li>
+                    <li><a href="/agb.html">AGB</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Kontakt</h4>
+                <ul role="list">
+                    <li><a href="mailto:info@isabellehavers.com">E-Mail</a></li>
+                    <li><a href="https://www.instagram.com/isabellehavers/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://insig.ht/MwS7VVzTl3b" target="_blank" rel="noopener">Insight Timer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Isabelle Havers. Alle Rechte vorbehalten.</p>
+            <p>DSGVO-konform • Keine Tracking-Pixel • Datenschutz First</p>
+            <p>Auf dieser Website werden teilweise KI-generierte Symbolbilder verwendet. Sie dienen ausschließlich der Illustration und zeigen keine realen Personen, Situationen oder medizinischen Sachverhalte.</p>
+        </div>
+    </footer>
+
+    <div id="cookie-banner" class="cookie-banner hidden">
+        <div class="cookie-text">
+            <strong>🍪 Wir nutzen Cookies</strong><br>
+            Diese Website nutzt Cookies für Formulare und essenzielle Funktionen. Durch die Nutzung akzeptierst du unsere <a href="/datenschutz.html">Datenschutzerklärung</a>.
+        </div>
+        <div class="cookie-buttons">
+            <button class="cookie-btn cookie-reject" onclick="rejectCookies()">Ablehnen</button>
+            <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Akzeptieren</button>
+        </div>
+    </div>
+
+    <script>
+        function showCookieBanner() {
+            const banner = document.getElementById('cookie-banner');
+            if (!localStorage.getItem('cookies-accepted')) banner.classList.remove('hidden');
+        }
+        function acceptCookies() {
+            localStorage.setItem('cookies-accepted', 'true');
+            document.getElementById('cookie-banner').classList.add('hidden');
+        }
+        function rejectCookies() {
+            localStorage.setItem('cookies-accepted', 'rejected');
+            document.getElementById('cookie-banner').classList.add('hidden');
+        }
+        window.addEventListener('load', showCookieBanner);
+    </script>
+
+</body>
+</html>
