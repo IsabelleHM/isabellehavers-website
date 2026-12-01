@@ -15,10 +15,45 @@
             text-align: center;
             overflow: hidden;
         }
+        /* Collage Hintergrund */
+        .retreat-collage {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            z-index: 0;
+        }
+        .retreat-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            filter: grayscale(30%);
+        }
+        /* Dunkler Overlay damit Text lesbar bleibt */
+        .retreat-collage::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10,31,68,0.72) 0%,
+                rgba(10,31,68,0.60) 50%,
+                rgba(10,31,68,0.80) 100%
+            );
+        }
+        @media (max-width: 600px) {
+            .retreat-collage { grid-template-columns: repeat(3, 1fr); }
+            .retreat-collage img:nth-child(4),
+            .retreat-collage img:nth-child(5) { display: none; }
+        }
         .retreat-hero-content {
             position: relative;
             z-index: 2;
         }
+        /* Blobs nur noch subtil über der Collage */
         .retreat-hero .eyebrow {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.85rem;
@@ -95,6 +130,7 @@
             border-radius: 50%;
             filter: blur(80px);
             pointer-events: none;
+            z-index: 1;
         }
         .r-blob-1 { width: 500px; height: 500px; background: #B10058; opacity: 0.18; top: -180px; left: -150px; }
         .r-blob-2 { width: 400px; height: 400px; background: #6A6B4A; opacity: 0.22; bottom: -120px; right: -100px; }
@@ -321,7 +357,36 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: clamp(1.6rem, 3vw, 2.4rem);
             color: #0A1F44;
-            margin-bottom: 28px;
+            margin-bottom: 48px;
+        }
+        .partner-photos {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+        .partner-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .partner-photo img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            border: 4px solid #E8E8D8;
+            box-shadow: 0 8px 32px rgba(10,31,68,0.12);
+        }
+        .partner-photo span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: #0A1F44;
+            font-weight: 600;
         }
         .retreat-partner p {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -390,6 +455,13 @@
 
     <!-- HERO -->
     <section class="retreat-hero">
+        <div class="retreat-collage" aria-hidden="true">
+            <img src="1.png" alt="">
+            <img src="2.png" alt="">
+            <img src="3.png" alt="">
+            <img src="4.png" alt="">
+            <img src="5.png" alt="">
+        </div>
         <div class="r-blob r-blob-1"></div>
         <div class="r-blob r-blob-2"></div>
         <div class="r-blob r-blob-3"></div>
@@ -412,9 +484,11 @@
     <section class="retreat-intro" id="details">
         <div class="retreat-intro-inner">
             <h2>Drei Tage Auszeit.<br>Echte Stille. Wildes Meer.</h2>
-            <p>Der Winter hat seine eigene Magie – wenn man sich traut, innezuhalten. Genau das machen wir gemeinsam: drei Tage an der Nordseeküste Zeelands, weg vom Alltag, hin zu dir selbst.</p>
-            <p>Kein Programm, das dich durch den Tag hetzt. Keine Erwartungen, die du erfüllen musst. Nur Raum – für Bewegung, Stille, Gespräche und das Rauschen des Meeres.</p>
-            <p>Du wirst dich bewegen, zur Ruhe kommen, dich wärmen und verwöhnen lassen. Und du wirst mit Menschen zusammen sein, die dasselbe suchen wie du: eine echte Pause.</p>
+            <p>Das Soul &amp; Sea Winter Weekend ist eine Einladung, den Winter für ein paar Tage ganz bewusst zu erleben und dir selbst wieder näherzukommen.</p>
+            <p>An der niederländischen Nordseeküste, zwischen weiter Landschaft, frischer Meeresluft und gemütlicher Winteratmosphäre, entsteht ein Ort für ganzheitliches Wohlbefinden, bewusste Selfcare und echte Erholung.</p>
+            <p>Während Fuerteventura für Sonne, Leichtigkeit und das Gefühl von Sommer steht, zeigt sich Soul &amp; Sea in Zeeland von einer anderen Seite: ruhiger, kuscheliger und geprägt von der besonderen Atmosphäre der Nordsee. Draußen die Weite des Meeres und die klare Winterluft, drinnen Wärme, Wellness und Zeit zum Ankommen.</p>
+            <p>Es sind diese kleinen Momente, die das Wochenende besonders machen: Zeit für dich, schöne Begegnungen, wohltuende Rituale und die Freiheit, einfach einmal langsamer zu werden.</p>
+            <p>Ein Winterwochenende zwischen Rückzug und Aufbruch. Um Kraft zu sammeln, den Alltag hinter sich zu lassen und mit einem guten Gefühl dem Frühling entgegenzugehen.</p>
         </div>
     </section>
 
@@ -496,7 +570,7 @@
                 <h3>Aktuelle Aktionen</h3>
                 <ul>
                     <li><span class="star">★</span> <strong>Early Bird bis 18. Dezember 2026:</strong> – 40 € auf deinen Preis</li>
-                    <li><span class="star">★</span> <strong>Friends Special:</strong> Ihr kommt zu zweit ins Doppelzimmer? Jede spart 25 €</li>
+                    <li><span class="star">★</span> <strong>Friends Special bis 18. Dezember 2026:</strong> Ihr kommt zu zweit ins Doppelzimmer? Jede spart 25 €</li>
                 </ul>
             </div>
 
@@ -511,6 +585,16 @@
     <section class="retreat-partner">
         <div class="retreat-partner-inner">
             <h2>Mit wem du reist</h2>
+            <div class="partner-photos">
+                <div class="partner-photo">
+                    <img src="Isi%20Retreat.JPG" alt="Isabelle Havers">
+                    <span>Isabelle Havers</span>
+                </div>
+                <div class="partner-photo">
+                    <img src="Nina%20Retreat.png" alt="Nina – Natural Connection Retreats" style="object-position: center 10%;">
+                    <span>Nina</span>
+                </div>
+            </div>
             <p>Das Soul &amp; Sea Winter Weekend ist ein gemeinsames Projekt von Isabelle Havers und <a href="https://naturalconnection.de" target="_blank" rel="noopener noreferrer">Natural Connection Retreats</a> (Nina). Wir beide glauben daran, dass echte Auszeit mehr braucht als schöne Kulisse – es braucht Menschen, die den Raum halten. Genau das tun wir.</p>
             <p>Isabelle bringt Meditation, Leichtigkeit und das Gefühl, gesehen zu werden. Nina bringt Yoga, Natur und die Kraft der Verbindung. Zusammen schaffen wir drei Tage, die wirklich nachwirken.</p>
         </div>
