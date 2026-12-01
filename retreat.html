@@ -15,10 +15,45 @@
             text-align: center;
             overflow: hidden;
         }
+        /* Collage Hintergrund */
+        .retreat-collage {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            z-index: 0;
+        }
+        .retreat-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            filter: grayscale(30%);
+        }
+        /* Dunkler Overlay damit Text lesbar bleibt */
+        .retreat-collage::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10,31,68,0.72) 0%,
+                rgba(10,31,68,0.60) 50%,
+                rgba(10,31,68,0.80) 100%
+            );
+        }
+        @media (max-width: 600px) {
+            .retreat-collage { grid-template-columns: repeat(3, 1fr); }
+            .retreat-collage img:nth-child(4),
+            .retreat-collage img:nth-child(5) { display: none; }
+        }
         .retreat-hero-content {
             position: relative;
             z-index: 2;
         }
+        /* Blobs nur noch subtil über der Collage */
         .retreat-hero .eyebrow {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.85rem;
@@ -95,6 +130,7 @@
             border-radius: 50%;
             filter: blur(80px);
             pointer-events: none;
+            z-index: 1;
         }
         .r-blob-1 { width: 500px; height: 500px; background: #B10058; opacity: 0.18; top: -180px; left: -150px; }
         .r-blob-2 { width: 400px; height: 400px; background: #6A6B4A; opacity: 0.22; bottom: -120px; right: -100px; }
@@ -390,6 +426,13 @@
 
     <!-- HERO -->
     <section class="retreat-hero">
+        <div class="retreat-collage" aria-hidden="true">
+            <img src="1.png" alt="">
+            <img src="2.png" alt="">
+            <img src="3.png" alt="">
+            <img src="4.png" alt="">
+            <img src="5.png" alt="">
+        </div>
         <div class="r-blob r-blob-1"></div>
         <div class="r-blob r-blob-2"></div>
         <div class="r-blob r-blob-3"></div>
